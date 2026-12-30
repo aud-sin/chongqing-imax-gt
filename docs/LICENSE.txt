@@ -1,0 +1,28 @@
+入座 · 重庆文叁卅 IMAX GT
+项目：https://github.com/aud-sin/chongqing-imax-gt
+
+本项目原创程序代码采用 MIT 许可证（全文如下）。模型、数据、渲染与文字说明中有权授权的原创部分采用 CC BY-NC 4.0：https://creativecommons.org/licenses/by-nc/4.0/
+请注明来源 aud-sin / 入座 · 重庆文叁卅 IMAX GT、许可链接并说明修改。该许可不包括 IMAX、影院名称及标志、原建筑与装修设计等第三方权利。商业使用模型、数据和渲染需另行获得有关权利人的许可（依法无需许可的情形除外）。
+完整范围：https://github.com/aud-sin/chongqing-imax-gt/blob/main/LICENSE.md
+
+MIT License
+
+Copyright (c) 2026 aud-sin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
