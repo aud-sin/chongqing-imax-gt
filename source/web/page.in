@@ -1,0 +1,123 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv=Content-Security-Policy content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'"><title>入座 · 重庆文叁卅 IMAX GT</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1720px;background:#0a1018;color:#ecf2f7;font:14px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:2vw}header,.bar,nav,.control,summary{display:flex;align-items:center;justify-content:space-between;gap:6px}header{margin-bottom:20px}strong{font-size:21px;letter-spacing:1px}b,output{color:#79ead5}small,label,summary,details,.bar{color:#a1b1c4}small{letter-spacing:1px}main{display:grid;grid-template-columns:1.43fr 1fr;gap:18px}section{background:#111b28;border:1px solid #223044;border-radius:18px;overflow:hidden;min-width:0}nav,.bar,.control{padding:14px 16px}button,select{color:inherit;border:0;background:#233247;font:inherit;cursor:pointer;border-radius:9px;padding:7px 11px}button:hover,select:hover{background:#35516a}button[aria-pressed=true]{background:#79ead5;color:#0a2124;font-weight:650}canvas{display:block;width:100%;aspect-ratio:1.64;background:black}input{accent-color:#79ead5;width:100%;min-width:45px}.control label{white-space:nowrap}.control output{min-width:42px;text-align:right}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:12px 0 18px;text-align:center}.stats div+div{border-left:1px solid #2b394a}.stats span{display:block;color:#a1b1c4;font-size:12px}.stats em{font:500 clamp(18px,1.65vw,28px) system-ui}#map{display:grid;grid-template-columns:1.7fr repeat(38,1fr) 1.7fr;grid-auto-rows:clamp(23px,2.55vw,42px);margin:0 8px;align-items:center;text-align:center;font-size:11px;color:#91a5ba}#map button{padding:0;background:transparent;width:100%;height:100%;display:grid;place-items:center}#map button:before{content:'';width:83%;aspect-ratio:.88;border-radius:30% 30% 20% 20%;background:#526d94;box-shadow:inset 0 -2px #334d70}#map .orange:before{background:#cf7c4f;box-shadow:inset 0 -2px #945235}#map button:hover:before,#map button[aria-pressed=true]:before{background:#79ead5;box-shadow:0 0 0 2px #0b1420,0 0 0 3px #79ead5}#map .lit{color:#79ead5;font-weight:bold}.screen{margin:12px auto 0;text-align:center;color:#b2d6ed;width:85%;border-top:2px solid #b2d6ed;border-radius:50%;padding-top:5px;font-size:12px;letter-spacing:5px}.foot{padding:0 15px 15px;color:#a1b1c4;font-size:12px}summary{cursor:pointer;padding:15px 0}summary:after{content:'＋'}details[open] summary:after{content:'−'}details{max-width:900px}#formats{display:flex;gap:4px}#pos{white-space:nowrap;font-weight:600;font-size:17px}.control button{white-space:nowrap}.bar{font-size:12px}#pick{display:flex;gap:5px}#pick select{padding:7px 4px}
+@media(max-width:960px){main{display:block}section+section{margin-top:10px}body{max-width:720px;padding:10px}nav,.bar,.control{padding:9px 10px}header{margin:2px 2px 10px}strong{font-size:16px}small{font-size:10px;letter-spacing:0}#map{margin:0 3px;grid-auto-rows:clamp(21px,5.8vw,33px)}.stats{padding:4px 0 11px}.screen{margin-top:4px}button{padding:6px 9px}#pos{font-size:15px}.foot{padding:4px 10px 10px}}
+@media(max-width:370px){body{padding:5px;font-size:12px}button{padding:6px}strong{font-size:14px}}
+</style>
+<header><strong><b>入座</b>　重庆文叁卅 IMAX GT</strong><small>R04　/　模型推演</small></header>
+<main><section>
+<nav><span id=pos aria-live=polite></span><div id=formats><button>1.43</button><button>1.90</button><button>2.39</button></div></nav>
+<canvas id=view aria-label="所选眼位朝向画心的空厅透视"></canvas>
+<div class=control><label for=lens>相机水平视场</label><input type=range min=55 max=160 value=92 id=lens><output id=deg></output><button id=fit>全幕</button><button id=reset>复位</button></div>
+<div class=stats><div><span>水平角</span><em></em></div><div><span>垂直角</span><em></em></div><div><span>平视自底</span><em></em></div><div><span>中心仰角</span><em></em></div></div>
+</section>
+<section><nav><div id=pick><select id=row aria-label="排"></select><select id=num aria-label="座"></select></div><button id=prev>← 左移</button><button id=next>右移 →</button></nav>
+<div class=screen>银幕</div><div id=map></div><div class=bar><span>左侧 · 大号</span><b id=aim></b><span>小号 · 右侧</span></div>
+<div class=foot>点座入席，或用上方排座菜单精确选择。青色为当前座，蓝橙为模型椅色。共 345 座，通道宽度为估算。</div></section></main>
+<details><summary>怎么看这幅图　·　模型假设与局限</summary>
+相机取 R04 House 的坐姿眼位，始终对准画心。水平视场仅改变取景，复位为 92°。换座保留视场，近座可能超出画面。点「全幕」按当前座位一次性适配整个幕面，超广角会拉伸边缘。建议用相同视场比较。<p>
+水平角取有效画面左右中点的方位差，垂直角取上下中点的仰角差。中心仰角从水平量起。平视比例是眼高在画面中央竖线上的位置，从底向上计，负值表示低于画面。偏座还需按图示转头朝向画心。</p>
+按 R04 情景 A，假设圆柱幕弦宽 23.10 米、弓高 1.155 米、幕心高 7.22 米，安装高 15.912 米，四边各扣 5 厘米后按画幅居中适配。亮区为有效画面，暗区为未照亮幕面。施工期推演，实际幕形、开窗、坐姿和满座遮挡未知。椅体已简化，略去座号刺绣，颜色与照明为示意，不能据此保证无遮挡或判断售票状态。</details>
+<script>
+'use strict';
+const [seats,instances,meshes]=__DATA__;
+const $=s=>document.getElementById(s),cv=$('view'),ctx=cv.getContext('2d'),rad=180/Math.PI;
+const palette='363e4b e0ebed 1c222e 284473 444444 444444 384153 ab5635 242130 b09068 966540 60dbed f9c47c 553339 554741 212e4b 101623 6fbfa9 3556a3 fff0c3'.split(' ').map(x=>parseInt(x,16));
+let seat=seats.find(s=>s[0]==9&&s[1]==17),ratio=1.43;
+function geometry([r,n,X,Y,Z],ar){
+ const d=Math.hypot(X,Y+1.155),yaw=Math.atan2(X,Y+1.155),up=Math.atan2(7.22-Z,d),h=Math.min(15.812,23/ar),w=h*ar;
+ const sag=x=>58.3275-Math.sqrt(58.3275**2-x*x)-1.155;
+ const H=(Math.atan2(X+w/2,Y-sag(w/2))-Math.atan2(X-w/2,Y-sag(w/2)))*rad,V=(Math.atan2(7.22+h/2-Z,d)-Math.atan2(7.22-h/2-Z,d))*rad;
+ const a=Math.sin(yaw),b=Math.cos(yaw),c=Math.sin(up),e=Math.cos(up);
+ function camera(x,y,z){let u=X-x,v=Y-y,t=z-Z,l=u*a+v*b;return [u*b-v*a,l*c-t*e,l*e+t*c]}
+ return {camera,sag,w,h,yaw:yaw*rad,metrics:[H,V,50+100*(Z-7.22)/h,up*rad]}
+}
+function lightPanel({w,h,sag}){
+ let pts=[],faces=[];
+ for(let i=0;i<=96;i++){
+ let x=w*(i/96-.5),k=i*2;
+ for(let s of [-1,1])pts.push(x*1000,(sag(x)+.006)*1000,(7.22+s*h/2)*1000);
+ if(i)faces.push(k-2,k-1,k,100,k,k-1,k+1,100)
+ }return [[1,pts,faces]]
+}
+function render(g){
+ const Math=globalThis.Math;
+ const W=cv.width=Math.min(1500,Math.round(cv.clientWidth*Math.max(1.45,devicePixelRatio))),H=cv.height=Math.round(W/1.64),f=W/2/Math.tan(+$('lens').value/2/rad);
+ const frame=ctx.createImageData(W,H),pixels=new Uint32Array(frame.data.buffer),depth=new Float32Array(W*H);
+ pixels.fill(0xff14100c);
+ function project([x,y,z]){return [W/2+x*f/z,H/2+y*f/z,1/z]}
+ function triangle([x,y,z],[a,b,c],[u,v,t],color){
+ const left=Math.max(0,Math.ceil(Math.min(x,a,u))),right=Math.min(W-1,Math.floor(Math.max(x,a,u))),top=Math.max(0,Math.ceil(Math.min(y,b,v))),bottom=Math.min(H-1,Math.floor(Math.max(y,b,v)));
+ if(left>right||top>bottom)return;
+ a-=x;b-=y;u-=x;v-=y;let det=a*v-b*u;if(!det)return;
+ let dx=v/det,dy=-u/det,ex=-b/det,ey=a/det;
+ for(let j=top;j<=bottom;j++){
+ let q=(left-x)*dx+(j-y)*dy,r=(left-x)*ex+(j-y)*ey;
+ for(let i=j*W+left,end=j*W+right;i<=end;i++,q+=dx,r+=ex){
+ if(q<0||r<0||q+r>1)continue;
+ let D=z+(c-z)*q+(t-z)*r;
+ if(D>depth[i]){depth[i]=D;pixels[i]=color}
+ }}}
+ function clipped(points,col){
+ let out=[],p=points[2];
+ for(let q of points){
+ if((p[2]<.05)!=(q[2]<.05)){let k=(.05-p[2])/(q[2]-p[2]);out.push(project([p[0]+k*(q[0]-p[0]),p[1]+k*(q[1]-p[1]),.05]))}
+ if(q[2]>=.05)out.push(project(q));p=q}
+ for(let i=2;i<out.length;i++)triangle(out[0],out[i-1],out[i],col)
+ }
+ meshes[1]=lightPanel(g);
+ for(let [m,X,Y,Z,S,o] of [[1,0,0,0,1,0],...instances]){
+ if(m===3||m===5){
+ const [x,y,z]=g.camera(X,Y,Z+.65);
+ if(z< -1||Math.abs(x)>(z+1)*W/(2*f)+1||Math.abs(y)>(z+1)*H/(2*f)+1)continue}
+ for(let [mat,p,faces] of meshes[m]){
+ let base=palette[mat===3&&o?7:mat],raw=[],pts=[];
+ for(let i=0;i<p.length;i+=3){
+ let v=g.camera(X+p[i]/1000,Y+p[i+1]/1000,Z+p[i+2]*S/1000);
+ raw.push(v);pts.push(v[2]>=.05?project(v):null)}
+ for(let i=0;i<faces.length;i+=4){
+ const a=faces[i],b=faces[i+1],c=faces[i+2],A=pts[a],B=pts[b],C=pts[c];if(!A&&!B&&!C)continue;
+ const l=faces[i+3]/100,col=0xff000000|(Math.min(255,(base&255)*l)<<16)|(Math.min(255,(base>>8&255)*l)<<8)|Math.min(255,(base>>16)*l);
+ if(A&&B&&C)triangle(A,B,C,col);else clipped([raw[a],raw[b],raw[c]],col)
+ }}}
+ ctx.putImageData(frame,0,0)
+}
+const row=$('row'),num=$('num'),lens=$('lens'),map=$('map');
+for(let r=1;r<=11;r++){
+ row.add(new Option(r+' 排',r));
+ for(let c of [1,40]){let el=document.createElement('span');el.textContent=r;el.style.gridArea=r+'/'+c;map.append(el)}
+}
+const buttons=seats.map(s=>{
+ let [r,n,x,y,z,o]=s,btn=document.createElement('button');
+ btn.style.gridArea=r+'/'+Math.round(20.5-x/.61);btn.title=r+' 排 '+n+' 座';btn.setAttribute('aria-label',btn.title);if(o)btn.className='orange';btn.onclick=()=>choose(s);map.append(btn);return btn
+});
+const formats=[...$('formats').children];
+formats.forEach(b=>b.onclick=()=>{ratio=+b.textContent;choose(seat)});
+function draw(){ $('deg').value=lens.value+'°';render(geometry(seat,ratio)) }
+function choose(s){
+ seat=s;let [r,n]=s,group=seats.filter(t=>t[0]==r);
+ row.value=r;num.length=0;group.forEach(t=>num.add(new Option(t[1]+' 座',t[1])));num.value=n;
+ $('pos').textContent=r+' 排 '+n+' 座';
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',seats[i]===s));
+ map.querySelectorAll('span').forEach(e=>e.classList.toggle('lit',+e.textContent==r));
+ formats.forEach(b=>b.setAttribute('aria-pressed',+b.textContent==ratio));
+ let {yaw,metrics}=geometry(s,ratio);
+ $('aim').textContent='向'+(yaw>0?'右':'左')+'转 '+Math.abs(yaw).toFixed(1)+'°';
+ document.querySelectorAll('em').forEach((el,i)=>el.textContent=metrics[i].toFixed(1)+(i===2?'%':'°'));
+ for(let [el,d] of [[$('prev'),1],[$('next'),-1]]){el.disabled=!group[n-1+d];el.style.opacity=el.disabled?.35:1;el.onclick=()=>choose(group[n-1+d])}
+ draw()
+}
+row.onchange=()=>choose(seats.filter(s=>s[0]==row.value).sort((a,b)=>Math.abs(a[2]-seat[2])-Math.abs(b[2]-seat[2]))[0]);
+num.onchange=()=>choose(seats.find(s=>s[0]==row.value&&s[1]==num.value));
+let raf;function queue(){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
+lens.oninput=queue;window.onresize=queue;
+$('reset').onclick=()=>{lens.value=92;draw()};
+$('fit').onclick=()=>{
+ let {camera,sag}=geometry(seat,ratio),t=0;
+ for(let i=-48;i<=48;i++)for(let z of [7.22-7.956,7.22+7.956]){
+ let x=i*11.55/48,[u,v,d]=camera(x,sag(x),z);
+ t=Math.max(t,Math.abs(u/d),Math.abs(v/d)*1.64)}
+ lens.value=Math.ceil(2*rad*Math.atan(t*1.09));draw()
+};
+choose(seat)
+</script></html>
